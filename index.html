@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Motka Figma Export — Authenticating…</title>
+  <style>body{font-family:-apple-system,sans-serif;padding:24px;font-size:14px;color:#333}</style>
+</head>
+<body>
+  <p id="msg">Completing Webflow sign-in…</p>
+  <script>
+    (function () {
+      const params = new URLSearchParams(location.search);
+      const code = params.get('code');
+      const state = params.get('state');
+      const error = params.get('error');
+      const payload = { source: 'motka-figma-export-oauth', code, state, error };
+      if (window.opener) {
+        window.opener.postMessage(payload, '*');
+        document.getElementById('msg').textContent = 'Success. You can close this window.';
+        setTimeout(() => window.close(), 1500);
+      } else {
+        document.getElementById('msg').textContent = 'Open this from the plugin window.';
+      }
+    })();
+  </script>
+</body>
+</html>
